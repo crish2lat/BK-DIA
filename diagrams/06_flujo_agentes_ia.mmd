@@ -1,0 +1,72 @@
+flowchart TD
+    %% === SECCIÓN CLIENTE ===
+    Cliente["fa:fa-user Cliente"]
+    
+    %% === SECCIÓN ENTRADA/RESPUESTA ===
+    Entrada["fa:fa-sign-in-alt Entrada"]
+    Respuesta["fa:fa-sign-out-alt Respuesta"]
+    
+    Cliente --> Entrada
+    Respuesta --> Cliente
+    
+    %% === AMBIENTE VIRTUALIZADO PROD ===
+    subgraph Virtualizacion["🔒 Virtualización - Ambiente PROD"]
+        direction TB
+        
+        %% Procesamiento de datos sensibles
+        subgraph ProcesamientoDatos["Procesamiento de Datos Sensibles"]
+            direction LR
+            
+            Sanitizacion["⚗️ Sanitización / Seudonimización<br/>Datos sensibles → Tokens"]
+            
+            subgraph Multiagentes["🤖 Sistema Multiagente"]
+                Agente1["🔄 Agente 1"]
+                Agente2["🔄 Agente 2"]
+                
+                Agente1 <-->|Comunicación| Agente2
+                Agente2 <-->|Comunicación| Agente1
+            end
+            
+            Captura["📥 Capturar datos sensibles"]
+            Reidentificacion["🔓 Re-identificación<br/>Tokens → Datos sensibles"]
+            
+            Sanitizacion --> Multiagentes
+            Multiagentes --> Reidentificacion
+            Multiagentes --> Captura
+        end
+        
+        %% Recursos del sistema
+        subgraph Recursos["Recursos del Sistema"]
+            Herramientas["⚙️ Herramientas / MCP<br/>Model Context Protocol"]
+            LLM["🧠 Local LLM<br/>Modelo de Lenguaje Local"]
+        end
+        
+        %% Flujo principal dentro del ambiente
+        Entrada --> Sanitizacion
+        Multiagentes --> Herramientas
+        Captura --> LLM
+        LLM --> Respuesta
+        Reidentificacion --> Respuesta
+    end
+    
+    %% === ESTILOS Y ANOTACIONES ===
+    style Virtualizacion fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style ProcesamientoDatos fill:#e1d5e7,stroke:#9673a6
+    style Multiagentes fill:#f5f5f5,stroke:#666
+    style Recursos fill:#dae8fc,stroke:#6c8ebf
+    style Herramientas stroke-dasharray: 5 5
+    
+    %% === LEYENDA ===
+    subgraph Leyenda["Leyenda"]
+        L1["🔄 Agentes IA: Procesamiento distribuido"]
+        L2["⚗️ Sanitización: Protección datos sensibles"]
+        L3["🔓 Re-identificación: Recuperación controlada"]
+        L4["🧠 Local LLM: Procesamiento interno"]
+        L5["⚙️ MCP: Protocolo de contexto de modelo"]
+        L6["🔒 Ambiente virtualizado: Aislamiento seguridad"]
+    end
+    
+    %% Notas de seguridad
+    NotaSeguridad1["💡 Todos los datos sensibles se tokenizan<br/>antes de procesamiento por LLM"]
+    NotaSeguridad2["💡 La re-identificación solo ocurre<br/>en ambiente controlado"]
+    NotaSeguridad3["💡 Comunicación entre agentes<br/>usa canales seguros"]
