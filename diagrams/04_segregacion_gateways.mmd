@@ -1,0 +1,30 @@
+flowchart TD
+    subgraph GW["Gateways de Integración (PROD - Compartidos)"]
+        TW_GW["Twilio Gateway<br/>(Voz, SMS)"]
+        META_GW["Meta Gateway<br/>(WhatsApp)"]
+        IA_GW["IA Gateway"]
+        MAIL_GW["Email Gateway"]
+    end
+
+    subgraph SEG["Mecanismos de Segregación por Cliente (TENANT)"]
+        SUB["Subcuentas en Proveedor<br/>(Twilio, Meta)"]
+        QUEUE["Colas/Topics separados<br/>(Redis, Service Bus)"]
+        LOG["Logging con tenant_id<br/>(En todos los eventos)"]
+        DB_SCHEMA["Esquemas de BD separados"]
+    end
+
+    subgraph NET["Segmentación de Red Interna (PLAN)"]
+        VLAN_DMZ["VLAN 10 - DMZ<br/>(IIS, Webhooks)"]
+        VLAN_APP["VLAN 20 - APP<br/>(Gateways, .NET API)"]
+        VLAN_DB["VLAN 30 - DB"]
+    end
+
+    GW --> SEG
+    VLAN_APP --> GW
+
+    classDef gw fill:#FFF3E0,stroke:#FF8F00
+    classDef seg fill:#E8F5E9,stroke:#2E7D32
+    classDef net fill:#E3F2FD,stroke:#1565C0
+    class GW gw
+    class SEG seg
+    class NET net
