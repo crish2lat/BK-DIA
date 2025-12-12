@@ -1,0 +1,31 @@
+flowchart LR
+    subgraph INFRA["Infraestructura IIA (Proxmox)"]
+        APPS["Aplicación / MCP Server"]
+        SAN["Módulo de Sanitización<br/>(Regex para RUT, Tarjetas, Teléfonos)"]
+    end
+
+    subgraph CLOUD["Proveedores de IA en la Nube"]
+        subgraph CONF["Configuraciones de Privacidad"]
+            NO_TRAIN["Política: No Training<br/>Data Privacy: Enabled"]
+            REGION["Región: us-east-1<br/>(Evaluar opciones más cercanas)"]
+        end
+        PROVIDER["APIs OpenAI / Anthropic"]
+    end
+
+    subgraph SEC["🔒 Control de Acceso"]
+        VAULT["HashiCorp Vault<br/>(Almacena API Keys)"]
+        FW["FortiGate<br/>(Filtro saliente)"]
+    end
+
+    APPS --> SAN
+    SAN -- "Prompt Sanitizado<br/>Sin PII" --> PROVIDER
+    PROVIDER --> CONF
+    VAULT -.->|Provee credenciales| APPS
+    FW -->|Permite tráfico| CLOUD
+
+    classDef iia fill:#E3F2FD,stroke:#1565C0
+    classDef cloud fill:#F3E5F5,stroke:#7B1FA2
+    classDef sec fill:#C8E6C9,stroke:#2E7D32
+    class INFRA iia
+    class CLOUD cloud
+    class SEC sec

@@ -1,0 +1,20 @@
+flowchart TD
+    SECRETS["🔐 Gestión de Secretos"] --> VAULT["HashiCorp Vault<br/>(Roadmap: 3 semanas)"]
+    LOGGING["📝 Logging & Monitoreo"] --> SIEM["SIEM (ELK + Wazuh)<br/>(Roadmap: 4 semanas)"]
+    
+    subgraph HA["🔄 Alta Disponibilidad - Plan por Fases"]
+        F1["Fase 1 (1 mes)<br/>Cluster Proxmox (2 nodos)<br/>Load Balancer para IIS"]
+        F2["Fase 2 (2 meses)<br/>MSSQL AlwaysOn<br/>MongoDB Replica Set"]
+        F3["Fase 3 (3 meses)<br/>Sitio DR<br/>Auto-Failover Cloudflare"]
+    end
+
+    VAULT --> HA
+    SIEM --> HA
+    F1 --> F2 --> F3
+
+    classDef now fill:#FFEBEE,stroke:#C62828
+    classDef next fill:#FFF3E0,stroke:#FF8F00
+    classDef future fill:#E8F5E9,stroke:#2E7D32
+    class SECRETS,LOGGING now
+    class VAULT,SIEM,F1 next
+    class F2,F3 future
