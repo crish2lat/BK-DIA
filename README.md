@@ -1,208 +1,166 @@
 # BK-DIA - Diagramas de Infraestructura
 
-## ?? Resumen del Proyecto
+## ğŸ“‹ Resumen del Proyecto
 
-Este repositorio contiene la documentaci¨®n arquitect¨®nica y diagramas de la infraestructura de sistemas BK, incluyendo agentes IA, seguridad de datos, gesti¨®n de APIs y componentes f¨ªsicos.
+Este repositorio contiene la documentaciÃ³n arquitectÃ³nica y diagramas de la infraestructura de sistemas BK. Incluye agentes IA, seguridad de datos, gestiÃ³n de APIs y componentes fÃ­sicos con especial Ã©nfasis en el procesamiento seguro de datos sensibles.
 
-## ?? Estructura del Repositorio
+## ğŸ“ Estructura del Repositorio
 BK-DIA/
-©À©¤©¤ diagrams/ # Diagramas principales
-©¦ ©À©¤©¤ Agentes_IA.drawio.xml # Arquitectura de agentes IA
-©¦ ©À©¤©¤ Flujo_Agentes_IA.md # Flujo detallado de procesamiento (nuevo)
-©¦ ©À©¤©¤ Flujo_Agentes_IA.drawio.xml # Fuente del diagrama de flujo
-©¦ ©À©¤©¤ Infra_General.drawio.xml # Arquitectura general
-©¦ ©À©¤©¤ Infra_Fisica.drawio.xml # Infraestructura f¨ªsica
-©¦ ©À©¤©¤ Seguridad_Datos.drawio.xml # Medidas de seguridad de datos
-©¦ ©¸©¤©¤ Gestion_API.drawio.xml # Gesti¨®n de APIs
-©À©¤©¤ source/ # Fuentes originales
-©¦ ©¸©¤©¤ Flujo_Agentes_IA.drawio.xml # XML original del flujo
-©À©¤©¤ docs/ # Documentaci¨®n adicional
-©¸©¤©¤ README.md # Este archivo
-
-
-## ?? Diagramas de Flujo de Agentes IA
-
-### Flujo Principal de Procesamiento
-
-El sistema de agentes IA sigue un flujo seguro para el procesamiento de datos sensibles:
-
-```mermaid
-flowchart LR
-    Cliente[Cliente] -->|Datos sensibles| Entrada
-    Entrada -->|Tokenizaci¨®n| Virtualizacion[Ambiente Virtualizado PROD]
-    Virtualizacion -->|Tokens procesados| Respuesta
-    Respuesta -->|Datos re-identificados| Cliente
-    
-    style Virtualizacion fill:#f0f9ff
-	
-?? Caracter¨ªsticas de Seguridad del Flujo
-
-    Sanitizaci¨®n/Seudonimizaci¨®n
-
-        Datos sensibles convertidos a tokens antes de procesamiento
-
-        Eliminaci¨®n de informaci¨®n identificable personalmente (PII)
-
-    Ambiente Virtualizado Aislado
-
-        Entorno PROD separado y controlado
-
-        Aislamiento de procesos cr¨ªticos
-
-    Arquitectura Multiagente
-
-        Sistema distribuido con agentes especializados
-
-        Comunicaci¨®n segura entre componentes
-
-    Local LLM
-
-        Procesamiento interno sin exposici¨®n a APIs externas
-
-        Control total sobre el modelo de lenguaje
-
-    Re-identificaci¨®n Controlada
-
-        Tokens ¡ú Datos solo en ambiente controlado
-
-        Auditor¨ªa de acceso a datos sensibles
-
-?? Relaci¨®n entre Diagramas
-
-flowchart TD
-    General[Infraestructura General] -->|contiene| Agentes[Agentes IA]
-    Agentes -->|detalla| Flujo[Flujo de Procesamiento]
-    
-    General -->|protege| Seguridad[Seguridad de Datos]
-    Flujo -->|implementa| Seguridad
-    
-    General -->|gestiona| API[Gesti¨®n de APIs]
-    General -->|se ejecuta en| Fisica[Infraestructura F¨ªsica]
-    
-    style Flujo fill:#e1f5e1
-	
-Descripci¨®n de Diagramas
-Diagrama	Prop¨®sito	Relaciones
-Infraestructura General	Vista global del sistema	Padre de todos los diagramas
-Agentes IA	Arquitectura de agentes inteligentes	Detalla componentes de IA
-Flujo de Agentes IA	Proceso de datos sensibles	Implementa seguridad de Agentes IA
-Seguridad de Datos	Medidas de protecci¨®n	Aplicado en Flujo de Agentes IA
-Gesti¨®n de APIs	Control de interfaces	Integrado en Infraestructura General
-Infraestructura F¨ªsica	Hardware y red	Soporta todos los sistemas
-??? Cadena de Custodia de Datos Sensibles
-
-El flujo implementa una cadena de custodia segura:
-
-Cliente ¡ú [Datos Sensibles] ¡ú Entrada ¡ú Tokenizaci¨®n ¡ú Ambiente Virtualizado ¡ú 
-Procesamiento Multiagente ¡ú Local LLM ¡ú Re-identificaci¨®n ¡ú Respuesta ¡ú Cliente
-
-Puntos cr¨ªticos de seguridad:
-
-    ? Tokenizaci¨®n en punto de entrada
-
-    ? Procesamiento en ambiente aislado
-
-    ? Sin datos sensibles en LLM externo
-
-    ? Re-identificaci¨®n controlada y auditada
-
-?? C¨®mo Usar los Diagramas
-Visualizaci¨®n R¨¢pida
-
-    Los diagramas en formato .md (Mermaid) se visualizan directamente en GitHub
-
-    Para detalles completos, usar los archivos .drawio.xml con draw.io
-
-Edici¨®n de Diagramas
-
-    Diagramas XML: Usar draw.io o Diagrams.net
-
-    Diagramas Mermaid: Editar directamente en GitHub o usar Mermaid Live Editor
-
-Mantenimiento
-
-    Fuentes originales: En source/ (para edici¨®n)
-
-    Visualizaci¨®n: En diagrams/ (para documentaci¨®n)
-
-    Actualizar ambos formatos cuando haya cambios
-
-?? Herramientas Recomendadas
-
-    Visualizaci¨®n: GitHub (Mermaid) o draw.io (XML)
-
-    Edici¨®n: draw.io para XML, editor de texto para Mermaid
-
-    Validaci¨®n: Revisar relaciones entre diagramas despu¨¦s de cambios
-
-?? Estado del Proyecto
-
-    ? Arquitectura general definida
-
-    ? Infraestructura f¨ªsica documentada
-
-    ? Sistema de agentes IA diagramado
-
-    ? NUEVO: Flujo de procesamiento de datos sensibles
-
-    ? Medidas de seguridad implementadas
-
-    ? Gesti¨®n de APIs especificada
-
-?? Notas de Versi¨®n
-v1.1 (Actual)
-
-    Agregado: Diagrama de flujo detallado de agentes IA
-
-    Agregado: Documentaci¨®n de cadena de custodia de datos
-
-    Mejorado: README con relaciones entre diagramas
-
-    Agregado: Versiones Mermaid para visualizaci¨®n directa
-
-v1.0
-
-    Diagramas base de arquitectura
-
-    Documentaci¨®n inicial
-	
-?? Contribuciones
-
-    Actualizar ambos formatos (XML y Mermaid) cuando modifiques diagramas
-
-    Mantener consistencia en colores y estilos
-
-    Documentar relaciones con otros diagramas
-
-    Validar cadena de custodia de datos en cambios de seguridad
-
-?? Nota: Todos los diagramas relacionados con procesamiento de datos sensibles deben seguir el flujo de tokenizaci¨®n y ambiente virtualizado documentado en Flujo_Agentes_IA.md.
-
-
-## ?? Cambios principales en el README:
-
-### **Secciones agregadas:**
-1. **Estructura actualizada** con nuevo archivo `Flujo_Agentes_IA.md`
-2. **Diagrama Mermaid** del flujo principal simplificado
-3. **Caracter¨ªsticas de seguridad** espec¨ªficas del nuevo flujo
-4. **Relaci¨®n entre diagramas** con gr¨¢fico Mermaid
-5. **Tabla descriptiva** de todos los diagramas y sus relaciones
-6. **Cadena de custodia** expl¨ªcita de datos sensibles
-
-### **Mejoras de organizaci¨®n:**
-- Separaci¨®n clara entre fuentes (`source/`) y visualizaci¨®n (`diagrams/`)
-- Estados del proyecto actualizados
-- Notas de versi¨®n espec¨ªficas
-- Instrucciones claras para mantenimiento
-
-### **Aspectos destacados:**
-- **Visibilidad inmediata** del nuevo flujo en GitHub
-- **Contexto arquitect¨®nico** del flujo dentro del sistema general
-- **Enfatiza aspectos de seguridad** que son cr¨ªticos para tu sistema
-- **Gu¨ªa de mantenimiento** para futuras actualizaciones
-
-**?Quieres que ajuste algo espec¨ªfico?** Por ejemplo:
-- Agregar requisitos de compliance espec¨ªficos
-- Incluir procedimientos de auditor¨ªa
-- Agregar m¨¦tricas de seguridad
-- Diagrama de deployment espec¨ªfico
+â”œâ”€â”€ Agentes_IA.drawio.xml # Arquitectura de agentes IA
+â”œâ”€â”€ Flujo_Agentes_IA.md # Flujo detallado de procesamiento (NUEVO)
+â”œâ”€â”€ Flujo_Agentes_IA.drawio.xml # Fuente del diagrama de flujo
+â”œâ”€â”€ Infra_General.drawio.xml # Arquitectura general del sistema
+â”œâ”€â”€ Infra_Fisica.drawio.xml # Infraestructura fÃ­sica
+â”œâ”€â”€ Seguridad_Datos.drawio.xml # Medidas de seguridad de datos
+â”œâ”€â”€ Gestion_API.drawio.xml # GestiÃ³n de APIs
+â””â”€â”€ README.md # Este archivo
+
+## ğŸ†• NUEVO: Flujo de Agentes IA
+
+Se ha agregado el diagrama **Flujo_Agentes_IA** que detalla el procesamiento seguro de datos sensibles:
+
+### ğŸ”„ Flujo Principal
+
+1. **Cliente** envÃ­a datos sensibles
+2. **Entrada** recibe y direcciona al ambiente seguro
+3. **VirtualizaciÃ³n - Ambiente PROD** procesa los datos:
+   - SanitizaciÃ³n/SeudonimizaciÃ³n (Datos â†’ Tokens)
+   - Sistema Multiagente para procesamiento distribuido
+   - Local LLM para procesamiento interno
+   - Herramientas/MCP (Model Context Protocol)
+   - Re-identificaciÃ³n controlada (Tokens â†’ Datos)
+4. **Respuesta** segura al cliente
+
+### ğŸ›¡ï¸ CaracterÃ­sticas de Seguridad
+
+- **TokenizaciÃ³n**: Datos sensibles convertidos a tokens antes de procesamiento
+- **Ambiente Aislado**: VirtualizaciÃ³n PROD separada del entorno general
+- **Procesamiento Local**: LLM ejecutado internamente sin APIs externas
+- **Re-identificaciÃ³n Controlada**: Solo en ambiente seguro y auditado
+- **Arquitectura Multiagente**: Distribuida y con comunicaciÃ³n segura
+
+## ğŸ“Š Diagramas Disponibles
+
+### 1. Infraestructura General (`Infra_General.drawio.xml`)
+Vista global de todos los componentes del sistema y sus interacciones.
+
+### 2. Agentes IA (`Agentes_IA.drawio.xml`)
+Arquitectura del sistema de agentes inteligentes, sus componentes y comunicaciones.
+
+### 3. Flujo de Agentes IA (`Flujo_Agentes_IA.drawio.xml`, `Flujo_Agentes_IA.md`)
+**NUEVO** - Proceso detallado de tratamiento de datos sensibles con medidas de seguridad.
+
+### 4. Seguridad de Datos (`Seguridad_Datos.drawio.xml`)
+Medidas de protecciÃ³n, cifrado, control de acceso y polÃ­ticas de seguridad.
+
+### 5. GestiÃ³n de APIs (`Gestion_API.drawio.xml`)
+Arquitectura de APIs, gateways, rate limiting y autenticaciÃ³n.
+
+### 6. Infraestructura FÃ­sica (`Infra_Fisica.drawio.xml`)
+Hardware, redes, centros de datos y componentes fÃ­sicos del sistema.
+
+## ğŸ”— Relaciones entre Diagramas
+Infraestructura General
+â”œâ”€â”€ Agentes IA (detalla componentes de IA)
+â”‚ â””â”€â”€ Flujo de Agentes IA (detalla procesamiento seguro)
+â”œâ”€â”€ Seguridad de Datos (implementa protecciones)
+â”œâ”€â”€ GestiÃ³n de APIs (controla interfaces)
+â””â”€â”€ Infraestructura FÃ­sica (soporte hardware)
+
+## ğŸ›¡ï¸ Cadena de Custodia de Datos Sensibles
+
+El sistema implementa una cadena de custodia estricta para datos sensibles:
+Cliente
+â†’ [Datos Sensibles]
+â†’ Entrada
+â†’ TokenizaciÃ³n (Datos â†’ Tokens)
+â†’ Ambiente Virtualizado PROD
+â†’ Procesamiento Multiagente
+â†’ Local LLM
+â†’ Re-identificaciÃ³n (Tokens â†’ Datos)
+â†’ Respuesta
+â†’ Cliente
+
+**Puntos crÃ­ticos de seguridad verificados:**
+- âœ… TokenizaciÃ³n obligatoria en punto de entrada
+- âœ… Procesamiento exclusivo en ambiente virtualizado aislado
+- âœ… Cero datos sensibles expuestos a LLM externos
+- âœ… Re-identificaciÃ³n solo en condiciones controladas y auditadas
+- âœ… Comunicaciones seguras entre todos los componentes
+
+## ğŸš€ CÃ³mo Usar los Diagramas
+
+### VisualizaciÃ³n
+- **Archivos .drawio.xml**: Abrir con [draw.io](https://draw.io) o [Diagrams.net](https://app.diagrams.net)
+- **Archivos .md**: Visualizar directamente en GitHub (formato Mermaid)
+
+### EdiciÃ³n
+1. **Diagramas XML**: Usar draw.io para ediciÃ³n visual
+2. **Diagramas Mermaid**: Editar el cÃ³digo directamente en el archivo .md
+
+### Mantenimiento
+- Cuando modifiques un diagrama XML, actualiza tambiÃ©n la versiÃ³n Mermaid si existe
+- Verificar que las relaciones entre diagramas se mantengan consistentes
+- Documentar cambios en las relaciones arquitectÃ³nicas
+
+## ğŸ› ï¸ Herramientas Recomendadas
+
+- **draw.io / Diagrams.net**: Para editar archivos .drawio.xml
+- **Editor de texto**: Para modificar archivos .md con Mermaid
+- **GitHub**: Para visualizaciÃ³n directa de diagramas Mermaid
+
+## ğŸ“ˆ Estado del Proyecto
+
+| Diagrama | Estado | Ãšltima ActualizaciÃ³n |
+|----------|--------|---------------------|
+| Infraestructura General | âœ… Completado | v1.0 |
+| Agentes IA | âœ… Completado | v1.0 |
+| **Flujo de Agentes IA** | **ğŸ†• NUEVO** | **v1.1** |
+| Seguridad de Datos | âœ… Completado | v1.0 |
+| GestiÃ³n de APIs | âœ… Completado | v1.0 |
+| Infraestructura FÃ­sica | âœ… Completado | v1.0 |
+
+## ğŸ“ Historial de Cambios
+
+### VersiÃ³n 1.1 (Actual)
+- **Agregado**: Diagrama de flujo detallado de agentes IA
+- **Agregado**: DocumentaciÃ³n de cadena de custodia de datos sensibles
+- **Mejorado**: README con estructura clara de diagramas
+- **Agregado**: Especificaciones de seguridad del nuevo flujo
+
+### VersiÃ³n 1.0
+- Diagramas base de arquitectura completados
+- DocumentaciÃ³n inicial del repositorio
+
+## ğŸ¤ Contribuciones y Mantenimiento
+
+### GuÃ­as para contribuir:
+1. **Consistencia**: Mantener colores y estilos entre diagramas relacionados
+2. **Relaciones**: Documentar cÃ³mo los cambios afectan otros diagramas
+3. **Seguridad**: Validar que nuevos flujos sigan la cadena de custodia
+4. **DocumentaciÃ³n**: Actualizar README.md cuando se agreguen nuevos diagramas
+
+### Proceso sugerido:
+1. Editar diagrama en draw.io
+2. Exportar a XML
+3. Si aplica, crear versiÃ³n Mermaid para visualizaciÃ³n GitHub
+4. Actualizar README.md con cambios
+5. Verificar relaciones con otros diagramas
+
+## âš ï¸ Consideraciones Importantes
+
+### Seguridad:
+- Todos los diagramas que involucren datos sensibles deben seguir el flujo documentado
+- El ambiente virtualizado PROD es requisito para procesamiento de datos sensibles
+- La tokenizaciÃ³n es obligatoria antes de cualquier procesamiento por LLM
+
+### Arquitectura:
+- El flujo de agentes IA se integra con la arquitectura general de agentes
+- Las medidas de seguridad deben reflejarse en el diagrama de Seguridad de Datos
+- Los componentes fÃ­sicos deben soportar los requisitos de virtualizaciÃ³n
+
+---
+
+**ğŸ“Œ Nota Importante**: El flujo de procesamiento de datos sensibles documentado en `Flujo_Agentes_IA` es crÃ­tico para la seguridad del sistema y debe seguirse en todas las implementaciones.
+
+**ğŸ“ Contacto**: Para preguntas sobre la arquitectura o sugerencias de mejora, consultar con el equipo de arquitectura de sistemas.
