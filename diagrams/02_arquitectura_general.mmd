@@ -1,0 +1,96 @@
+---
+title: Arquitectura General - Ambientes PRODUCCIÓN, CONTINGENCIA y DESARROLLO
+config:
+  theme: default
+---
+flowchart TD
+    subgraph EXTERNO["🌐 Capa Externa"]
+        CF["Cloudflare (Pro)<br/>• DNS & Proxy Reverso<br/>• WAF Managed<br/>• TLS 1.2+ Termination"]
+        
+        FW["Fortigate Firewall<br/>• Gateway Application<br/>• VPN Site-to-Site<br/>• Admin por Terceros"]
+        
+        CF -->|HTTPS/443<br/>TLS 1.2+| FW
+    end
+    
+    subgraph INFRA["🏢 Infraestructura IIA - Proxmox 8"]
+        subgraph PROD["🔥 AMBIENTE PRODUCCIÓN"]
+            subgraph WEB_PROD["🌐 Capa Web - VLAN 10"]
+                IIS_PROD["IIS Server (Windows 2019)<br/>• Application Web<br/>• Webhooks Handler<br/>• Puerto: 443 (HTTPS only)<br/>• Certificado Let's Encrypt"]
+            end
+            
+            subgraph APP_PROD["⚙️ Capa Aplicación - VLAN 20"]
+                NET_PROD[".NET API Services<br/>• Lógica de negocio<br/>• Authentication Service"]
+                MCP_PROD["MCP Server (IA Agent)<br/>• Model Context Protocol<br/>• Tools for AI Integration"]
+                SAN_PROD["Data Sanitizer Module<br/>• PII Anonymization<br/>• Regex patterns"]
+            end
+            
+            subgraph DB_PROD["🗄️ Capa Datos - VLAN 30"]
+                MSSQL_PROD["MSSQL Production<br/>• SQL Server 2019<br/>• Puerto: 1433 (TLS 1.2+)<br/>• ForceEncryption: Yes<br/>• TDE: Planned Q1 2026"]
+                MONGO_PROD["MongoDB Production<br/>• Puerto: 27017 (TLS)<br/>• Auth: SCRAM-SHA-256<br/>• Backups: Weekly snapshots"]
+            end
+        end
+        
+        subgraph CONT["🔄 AMBIENTE CONTINGENCIA"]
+            IIS_CONT["IIS Server (Standby)<br/>• Failover ready<br/>• Puerto: 443"]
+            DB_CONT["MSSQL Replica<br/>• Log shipping<br/>• Standby mode"]
+        end
+        
+        subgraph DEV["💻 AMBIENTE DESARROLLO"]
+            IIS_DEV["IIS Server (Dev)<br/>• Testing environment<br/>• Puerto: 443"]
+            MSSQL_DEV["MSSQL Development<br/>• SQL Server 2019<br/>• Puerto: 1433 (TLS 1.2+)<br/>• SIN datos PII reales<br/>• Solo datos anonimizados"]
+        end
+    end
+    
+    subgraph SERV["🛠️ Servicios Compartidos"]
+        JUMP["Bastion Host<br/>• Único punto de acceso admin<br/>• 2FA obligatorio"]
+        VAULT["HashiCorp Vault<br/>• Gestión de secrets<br/>• Rotación automática"]
+        MON["Monitoreo<br/>• Observium/Zabbix<br/>• UptimeKuma<br/>• Better Stack"]
+        NAS["NAS QNap<br/>• Backups VMs<br/>• Snapshots Proxmox"]
+    end
+    
+    subgraph INTEG["🔗 Integraciones Externas"]
+        TWILIO["Twilio APIs<br/>• Voice/SMS/VMS<br/>• TLS 1.2+<br/>• Auth Token"]
+        META["Meta Platforms<br/>• WhatsApp/Messenger<br/>• TLS 1.2+<br/>• Bearer Token"]
+        AI["IA Providers<br/>• OpenAI/Anthropic<br/>• TLS 1.2+<br/>• API Keys<br/>• No-training enabled"]
+        EMAIL["Email Services<br/>• Microsoft 365<br/>• Gmail<br/>• TLS 1.2+<br/>• OAuth 2.0"]
+    end
+    
+    %% Conexiones principales
+    FW -->|HTTPS/443| IIS_PROD
+    IIS_PROD --> NET_PROD
+    NET_PROD --> MCP_PROD
+    NET_PROD --> SAN_PROD
+    NET_PROD -->|TCP 1433 / TLS 1.2+| MSSQL_PROD
+    NET_PROD -->|TCP 27017 / TLS| MONGO_PROD
+    
+    %% Conexiones de integración
+    NET_PROD -->|Webhooks / REST APIs| TWILIO
+    NET_PROD -->|Webhooks / REST APIs| META
+    NET_PROD -->|REST APIs| AI
+    NET_PROD -->|SMTP / Graph API| EMAIL
+    
+    %% Procesos de datos
+    MSSQL_PROD -->|Extracción nocturna| ANON["Job ETL / Anonimización<br/>• Enmascaramiento PII"]
+    ANON -->|Carga datos anonimizados| MSSQL_DEV
+    
+    %% Accesos administrativos
+    JUMP -->|SSH/RDP restringido| PROD
+    JUMP -->|SSH/RDP restringido| CONT
+    JUMP -->|SSH/RDP restringido| DEV
+    
+    %% Estilos
+    classDef external fill:#e3f2fd,stroke:#2196f3
+    classDef production fill:#ffebee,stroke:#f44336
+    classDef contingency fill:#fff3e0,stroke:#ff9800
+    classDef development fill:#e8f5e9,stroke:#4caf50
+    classDef services fill:#f3e5f5,stroke:#9c27b0
+    classDef integration fill:#bbdefb,stroke:#1976d2
+    classDef process fill:#d1c4e9,stroke:#673ab7
+    
+    class CF,FW external
+    class IIS_PROD,NET_PROD,MCP_PROD,SAN_PROD,MSSQL_PROD,MONGO_PROD production
+    class IIS_CONT,DB_CONT contingency
+    class IIS_DEV,MSSQL_DEV development
+    class JUMP,VAULT,MON,NAS services
+    class TWILIO,META,AI,EMAIL integration
+    class ANON process

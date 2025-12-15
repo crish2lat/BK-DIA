@@ -1,0 +1,61 @@
+---
+title: Roadmap de Mejoras Técnicas 2025-2026
+config:
+  theme: default
+---
+gantt
+    title Roadmap de Mejoras 2025-2026
+    dateFormat YYYY-MM
+    axisFormat %b %Y
+    
+    section 🛡️ SEGURIDAD
+    TLS MSSQL Implementation :2025-12, 30d
+    Data Anonymization DEV :2025-12, 30d
+    VLAN Segmentation :2026-01, 30d
+    HashiCorp Vault :2026-01, 60d
+    Bastion Host + 2FA :2026-02, 30d
+    Advanced WAF (ModSecurity) :2026-03, 45d
+    TDE MSSQL :2026-04, 60d
+    Advanced SIEM :2026-05, 90d
+    Internal PKI Certificates :2026-07, 60d
+    
+    section 🏗️ INFRAESTRUCTURA
+    Automated Backup System :2025-12, 30d
+    ELK Stack POC :2026-01, 30d
+    Proxmox Cluster :2026-02, 60d
+    HAProxy Load Balancer :2026-02, 30d
+    MongoDB Replica Set :2026-03, 45d
+    DR Site Implementation :2026-04, 90d
+    IIS Auto-scaling :2026-06, 60d
+    Database Sharding :2026-08, 90d
+    
+    section 💻 DESARROLLO
+    Data Sanitizer Module :2025-12, 30d
+    MCP Server Complete :2025-12, 30d
+    IA Agent v1.0 :2026-01, 30d
+    CI/CD Pipeline Complete :2026-02, 60d
+    Containerized Dev Environment :2026-03, 60d
+    Automated Testing :2026-03, 60d
+    DevSecOps Integration :2026-05, 90d
+    Automated Security Scanning :2026-06, 60d
+    Performance Optimization :2026-08, 60d
+    
+    section 📊 OPERACIONES
+    Observium → Zabbix Migration :2025-12, 60d
+    Basic Alerting :2025-12, 30d
+    Documentation Update :2025-12, 30d
+    ELK Stack Production :2026-02, 60d
+    Automated Backup Verification :2026-03, 45d
+    Zabbix Full Implementation :2026-04, 60d
+    Auto-remediation :2026-06, 90d
+    Predictive Monitoring :2026-08, 90d
+    SLA/SLO Tracking :2026-09, 60d
+    
+    section 🎯 Métricas de Éxito
+    milestone 100% TLS MSSQL :milestone, 2026-01, 0d
+    milestone 0% PII en DEV :milestone, 2026-01, 0d
+    milestone MTTR < 4h :milestone, 2026-03, 0d
+    milestone 100% Bastion Access :milestone, 2026-03, 0d
+    milestone 99.9% Availability :milestone, 2026-07, 0d
+    milestone RPO < 15min :milestone, 2026-07, 0d
+    milestone RTO < 2h :milestone, 2026-07, 0d

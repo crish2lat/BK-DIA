@@ -1,0 +1,74 @@
+---
+title: Operaciones, Monitoreo y Backup - Estrategia 3-2-1
+config:
+  theme: default
+---
+flowchart TD
+    subgraph MONITORING["📊 Arquitectura de Monitoreo"]
+        direction LR
+        
+        COLLECT["Capa de Colección<br/>• Zabbix Agent<br/>• Filebeat/Metricbeat<br/>• Winlogbeat"]
+        STORE["Capa de Almacenamiento<br/>• Elasticsearch<br/>• InfluxDB<br/>• Prometheus"]
+        VIZ["Capa de Visualización<br/>• Grafana<br/>• Kibana<br/>• Observium"]
+        
+        COLLECT --> STORE --> VIZ
+    end
+    
+    subgraph BACKUP_321["💾 Estrategia Backup 3-2-1"]
+        direction TB
+        
+        B1["Copia 1: Local (NAS QNAP)<br/>• 20TB capacity<br/>• 2 meses retención<br/>• Incremental + Snapshot"]
+        
+        B2["Copia 2: Contingencia (On-premise)<br/>• Servidor contingencia<br/>• 1 mes retención<br/>• Sincronización diaria"]
+        
+        B3["Copia 3: Externa (AWS S3)<br/>• S3 Standard-IA<br/>• 1 mes retención<br/>• AES-256 encryption<br/>• Region: sa-east-1"]
+    end
+    
+    subgraph MSSQL_BACKUP["🗄️ Estrategia Backup MSSQL"]
+        direction LR
+        
+        FULL["FULL Backup<br/>• Frecuencia: Mensual<br/>• Retención: 3 meses<br/>• Destino: NAS + AWS S3"]
+        
+        DIFF["DIFFERENTIAL Backup<br/>• Frecuencia: Diario<br/>• Retención: 30 días<br/>• Destino: NAS"]
+        
+        TRN["TRANSACTION LOG Backup<br/>• Frecuencia: Cada 30min<br/>• Horario: 7:00-22:00<br/>• Retención: 7 días<br/>• Destino: Local Disk"]
+    end
+    
+    subgraph TOOLS["🛠️ Herramientas Implementadas"]
+        OBS["Observium<br/>• Network Monitoring<br/>• SNMP Based<br/>• Auto-discovery"]
+        UK["UptimeKuma<br/>• Uptime Monitoring<br/>• HTTP/S Checks<br/>• Push Notifications"]
+        BS["Better Stack<br/>• Log Management<br/>• Real User Monitoring<br/>• Error Tracking"]
+        ZAB["Zabbix (Futuro)<br/>• Enterprise Monitoring<br/>• Alerting<br/>• Auto-discovery"]
+    end
+    
+    subgraph LOG_SOURCES["📝 Fuentes de Logs"]
+        LS1["Cloudflare Logs"]
+        LS2["Fortigate Syslog"]
+        LS3["IIS Access/Error Logs"]
+        LS4["MSSQL Audit Logs"]
+        LS5["MongoDB Oplog"]
+        LS6["Proxmox Metrics"]
+        LS7["Application Logs"]
+    end
+    
+    %% Conexiones
+    LOG_SOURCES --> COLLECT
+    
+    FULL --> B1
+    FULL --> B3
+    DIFF --> B1
+    TRN --> B1
+    
+    B1 --> B2
+    
+    classDef monitor fill:#e3f2fd,stroke:#2196f3
+    classDef backup fill:#ffebee,stroke:#f44336
+    classDef mssql fill:#e8f5e9,stroke:#4caf50
+    classDef tools fill:#fff3e0,stroke:#ff9800
+    classDef logs fill:#f3e5f5,stroke:#9c27b0
+    
+    class MONITORING,COLLECT,STORE,VIZ monitor
+    class BACKUP_321,B1,B2,B3 backup
+    class MSSQL_BACKUP,FULL,DIFF,TRN mssql
+    class TOOLS,OBS,UK,BS,ZAB tools
+    class LOG_SOURCES,LS1,LS2,LS3,LS4,LS5,LS6,LS7 logs

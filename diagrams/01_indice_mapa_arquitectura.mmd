@@ -1,0 +1,34 @@
+---
+title: Índice / Mapa de Arquitectura - Versión 3.2
+config:
+  theme: default
+  flowchart:
+    curve: basis
+---
+flowchart TD
+    subgraph INDEX["🏢 DIAGRAMAS DE ARQUITECTURA - V3.2"]
+        direction LR
+        
+        P1["1. 🗺️ Índice / Mapa<br/>Control de versiones"]
+        P2["2. 🏢 Arquitectura General<br/>PROD/CONT/DEV"]
+        P3["3. 🔗 Integraciones Externas<br/>Twilio/Meta/IA/Email"]
+        P4["4. 🤖 Agentes IA & MCP Server<br/>Sanitización PII"]
+        P5["5. 🛡️ Seguridad y Control de Accesos<br/>Zero Trust Model"]
+        P6["6. 📊 Operaciones, Monitoreo y Backup<br/>Estrategia 3-2-1"]
+        P7["7. 🗺️ Roadmap de Mejoras 2025-2026<br/>Fases 1-2-3-4"]
+        P8["8. 📋 Glosario Técnico<br/>Términos y acrónimos"]
+        
+        P1 --> P2 --> P3 --> P4 --> P5 --> P6 --> P7 --> P8
+    end
+    
+    subgraph VERSION["📌 Control de Versiones"]
+        V3_2["V3.2 (2025-12-01)<br/>• Nomenclatura unificada<br/>• Glosario técnico<br/>• Corrección IIS 443-only"]
+        V3_1["V3.1 (2025-12-01)<br/>• Agregado índice<br/>• Arquitectura IA"]
+        V3_0["V3.0 (2025-11-30)<br/>• Integraciones completas"]
+    end
+    
+    subgraph STATUS["📊 Estado de Cumplimiento"]
+        COMP["🟢 CUMPLIDO (15)<br/>• VPN obligatoria<br/>• 2FA root Proxmox<br/>• Cloudflare WAF"]
+        PROC["🟡 EN PROCESO (8)<br/>• TLS MSSQL<br/>• Anonimización DEV<br/>• VLANs"]
+        PEND["🔴 PENDIENTE (5)<br/>• TDE MSSQL<br/>• HA completa<br/>• DR Site"]
+    end

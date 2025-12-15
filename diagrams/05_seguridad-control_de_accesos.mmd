@@ -1,0 +1,76 @@
+---
+title: Seguridad y Control de Accesos - Modelo Zero Trust
+config:
+  theme: default
+---
+flowchart TD
+    subgraph USERS["👥 Grupos de Usuarios"]
+        ADM["Administradores"]
+        DEV["Desarrolladores"]
+        SUP["Soporte"]
+        
+        ADM --> VPN1["VPN Group: Admin"]
+        DEV --> VPN2["VPN Group: Dev"]
+        SUP --> VPN3["VPN Group: Support"]
+    end
+    
+    subgraph ACCESS["🚪 Punto de Acceso Único"]
+        BH["Bastion Host<br/>• Ubuntu 22.04<br/>• 2FA obligatorio<br/>• Logging centralizado<br/>• Session timeout"]
+    end
+    
+    subgraph VLANS["🔐 Segmentación de Red"]
+        V10["VLAN 10 - DMZ<br/>• IIS Web/Webhooks<br/>• Puerto: 443"]
+        V20["VLAN 20 - APP<br/>• .NET API/MCP Server<br/>• Internal services"]
+        V30["VLAN 30 - DB<br/>• MSSQL/MongoDB<br/>• Puertos: 1433/27017"]
+        V99["VLAN 99 - MGMT<br/>• Proxmox Mgmt<br/>• NAS Management<br/>• Backup Server"]
+    end
+    
+    subgraph VAULT["🔑 HashiCorp Vault"]
+        V1["Vault Server<br/>• High Availability<br/>• Encryption at rest<br/>• Audit logging"]
+        
+        subgraph SECRETS["🗝️ Secrets Management"]
+            S1["Twilio/Meta Tokens"]
+            S2["AI API Keys"]
+            S3["DB Credentials"]
+            S4["Certificates"]
+        end
+    end
+    
+    subgraph FW_RULES["📜 Reglas Firewall - Zero Trust"]
+        R1["Internet → VLAN 10: PERMIT 443"]
+        R2["VLAN 10 → VLAN 20: PERMIT HTTP/S"]
+        R3["VLAN 20 → VLAN 30: PERMIT DB Ports"]
+        R4["VLAN 30 → Any: DENY"]
+        R5["Bastion → VLAN 99: PERMIT SSH/RDP"]
+        R6["Any → Bastion: DENY (solo VPN)"]
+    end
+    
+    %% Conexiones
+    VPN1 --> BH
+    VPN2 --> BH
+    VPN3 --> BH
+    
+    BH --> V99
+    V99 --> V10
+    V99 --> V20
+    V99 --> V30
+    
+    V10 --> V20
+    V20 --> V30
+    
+    %% Vault connections
+    V1 --> SECRETS
+    SECRETS --> V20
+    SECRETS --> V10
+    
+    classDef users fill:#f3e5f5,stroke:#9c27b0
+    classDef access fill:#ffebee,stroke:#f44336
+    classDef vlan fill:#e3f2fd,stroke:#2196f3
+    classDef vault fill:#e8f5e9,stroke:#4caf50
+    classDef rules fill:#fff3e0,stroke:#ff9800
+    
+    class USERS,VPN1,VPN2,VPN3 users
+    class ACCESS,BH access
+    class VLANS,V10,V20,V30,V99 vlan
+    class VAULT,V1,SECRETS vault
+    class FW_RULES,R1,R2,R3,R4,R5,R6 rules

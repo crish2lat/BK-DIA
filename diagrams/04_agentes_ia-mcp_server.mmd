@@ -1,0 +1,91 @@
+---
+title: Integraciones Externas - Twilio, Meta, OpenAI, Anthropic, M365, Gmail
+config:
+  theme: default
+---
+flowchart TD
+    subgraph APP["⚙️ Núcleo de la Aplicación (.NET API)"]
+        API["API Gateway<br/>• Authentication<br/>• Rate Limiting<br/>• Request Routing"]
+        
+        subgraph GATEWAYS["Gateways de Integración"]
+            COMM["Comunicación Gateway<br/>• Voice/SMS processing<br/>• Webhook handling"]
+            IA["IA Gateway<br/>• Prompt management<br/>• Provider selection"]
+            MAIL["Email Gateway<br/>• SMTP handling<br/>• Template engine"]
+        end
+    end
+    
+    subgraph QUEUE["🔄 Message Queue (RabbitMQ)"]
+        Q1["notifications.sms"]
+        Q2["notifications.email"]
+        Q3["ai.requests"]
+        Q4["webhook.process"]
+        Q5["audit.logs"]
+    end
+    
+    subgraph WORKERS["👷 Workers Asíncronos"]
+        W1["SMS Worker<br/>• Twilio integration<br/>• Delivery tracking"]
+        W2["Email Worker<br/>• M365/Gmail API<br/>• Template processing"]
+        W3["IA Worker<br/>• OpenAI/Anthropic<br/>• Response caching"]
+        W4["Webhook Worker<br/>• HMAC validation<br/>• Async processing"]
+    end
+    
+    subgraph EXTERNAL["🔗 Proveedores Externos"]
+        TW["Twilio APIs<br/>• Voice/SMS/VMS<br/>• Auth: Token<br/>• Webhook: HMAC-SHA1"]
+        MT["Meta Platforms<br/>• WhatsApp/Messenger<br/>• Auth: Bearer Token<br/>• Webhook: HMAC-SHA256"]
+        OA["OpenAI API<br/>• ChatGPT/Assistants<br/>• Auth: API Key<br/>• Region: us-east-1"]
+        AN["Anthropic API<br/>• Claude Models<br/>• Auth: API Key<br/>• Region: us-east-1"]
+        M365["Microsoft 365<br/>• Graph API<br/>• Auth: OAuth 2.0<br/>• TLS 1.2+"]
+        GM["Gmail API<br/>• Gmail REST API<br/>• Auth: OAuth 2.0<br/>• TLS 1.2+"]
+    end
+    
+    subgraph CACHE["💾 Redis Cache Cluster"]
+        R1["Session Store"]
+        R2["Rate Limiting"]
+        R3["API Response Cache"]
+        R4["AI Prompt Cache"]
+        R5["Pub/Sub Notifications"]
+    end
+    
+    %% Flujo principal
+    API --> COMM
+    API --> IA
+    API --> MAIL
+    
+    COMM --> Q1
+    COMM --> Q4
+    IA --> Q3
+    MAIL --> Q2
+    
+    Q1 --> W1
+    Q2 --> W2
+    Q3 --> W3
+    Q4 --> W4
+    
+    W1 --> TW
+    W2 --> M365
+    W2 --> GM
+    W3 --> OA
+    W3 --> AN
+    W4 --> MT
+    
+    %% Conexiones de cache
+    W3 --> R4
+    API --> R3
+    W1 --> R2
+    W4 --> R1
+    
+    %% Webhooks inbound
+    TW -- "Webhook HTTPS" --> COMM
+    MT -- "Webhook HTTPS" --> COMM
+    
+    classDef app fill:#e8f5e9,stroke:#4caf50
+    classDef queue fill:#fff3e0,stroke:#ff9800
+    classDef worker fill:#bbdefb,stroke:#1976d2
+    classDef external fill:#f3e5f5,stroke:#9c27b0
+    classDef cache fill:#ffebee,stroke:#f44336
+    
+    class APP,GATEWAYS app
+    class QUEUE queue
+    class WORKERS worker
+    class EXTERNAL external
+    class CACHE cache
