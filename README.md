@@ -1,78 +1,57 @@
 # Architecture Diagrams - Inbox System v3.2
 
-## ?? Descripcion
+## ğŸ“‹ DescripciÃ³n
 Diagramas de arquitectura completos para el sistema Inbox con integraciones omnicanal, IA y seguridad.
 
-## ??? Estructura de Archivos
+## ğŸ—‚ï¸ Estructura de Archivos
 diagrams/
-¢u¢w¢w 01-index-architecture-map.mmd # Indice y control de versiones
-¢u¢w¢w 02-general-architecture.mmd # Arquitectura general PROD/CONT/DEV
-¢u¢w¢w 03-external-integrations.mmd # Integraciones Twilio/Meta/IA/Email
-¢u¢w¢w 04-ai-agents-mcp-server.mmd # Agentes IA y MCP Server
-¢u¢w¢w 05-security-access-control.mmd # Seguridad y control de accesos
-¢u¢w¢w 06-operations-monitoring-backup.mmd # Operaciones, monitoreo y backup
-¢u¢w¢w 07-roadmap-2025-2026.mmd # Roadmap de mejoras
-¢u¢w¢w 08-technical-glossary.mmd # Glosario tecnico
-¢|¢w¢w README.md # Este archivo
+â”œâ”€â”€ 01-index-architecture-map.mmd # Ãndice y control de versiones
+â”œâ”€â”€ 02-general-architecture.mmd # Arquitectura general PROD/CONT/DEV
+â”œâ”€â”€ 03-external-integrations.mmd # Integraciones Twilio/Meta/IA/Email
+â”œâ”€â”€ 04-ai-agents-mcp-server.mmd # Agentes IA y MCP Server
+â”œâ”€â”€ 05-security-access-control.mmd # Seguridad y control de accesos
+â”œâ”€â”€ 06-operations-monitoring-backup.mmd # Operaciones, monitoreo y backup
+â”œâ”€â”€ 07-roadmap-2025-2026.mmd # Roadmap de mejoras
+â”œâ”€â”€ 08-technical-glossary.mmd # Glosario tÃ©cnico
+â””â”€â”€ README.md # Este archivo
 
-## ?? Visualizacion
-Los diagramas estan creados en **Mermaid.js** y pueden visualizarse en:
+## ğŸ¨ VisualizaciÃ³n
+Los diagramas estÃ¡n creados en **Mermaid.js** y pueden visualizarse en:
 - [Mermaid Live Editor](https://mermaid.live/)
 - [GitHub Markdown](https://github.com) (renderizado nativo)
-- VS Code con extension Mermaid
+- VS Code con extensiÃ³n Mermaid
 - [Mermaid Chart](https://www.mermaidchart.com/)
 
-## ?? Versiones
-| Version | Fecha | Cambios principales |
+## ğŸ“Š Versiones
+| VersiÃ³n | Fecha | Cambios principales |
 |---------|-------|-------------------|
-| 3.2 | 2025-12-01 | Nomenclatura unificada, glosario tecnico, correccion IIS 443-only |
-| 3.1 | 2025-12-01 | Agregado indice, arquitectura IA completa |
+| 3.2 | 2025-12-01 | Nomenclatura unificada, glosario tÃ©cnico, correcciÃ³n IIS 443-only |
+| 3.1 | 2025-12-01 | Agregado Ã­ndice, arquitectura IA completa |
 | 3.0 | 2025-11-30 | Integraciones externas completas |
 
-## ?? Requisitos para Edicion
+## ğŸ”§ Requisitos para EdiciÃ³n
 - Editor de texto para archivos .mmd
-- Conocimiento basico de sintaxis Mermaid
+- Conocimiento bÃ¡sico de sintaxis Mermaid
 - Para exportar a PNG/SVG:
-  ```bash
+  ``bash
   npm install -g @mermaid-js/mermaid-cli
   mmdc -i diagram.mmd -o diagram.png
-  ?? Notas Tecnicas
+
+  ğŸ“ Notas TÃ©cnicas
 
     Todos los diagramas usan theme: default
-
     Sintaxis compatible con Mermaid.js v10+
+    Los diagramas estÃ¡n optimizados para GitHub Markdown
+    Se incluyen configuraciones especÃ­ficas por diagrama
 
-    Los diagramas estan optimizados para GitHub Markdown
-
-    Se incluyen configuraciones especificas por diagrama
-
-?? Uso Rapido
-
-    Copia el contenido de cualquier archivo .mmd
-
-    Pegalo en Mermaid Live Editor
-
-    Exporta como PNG/SVG si necesitas imagenes estaticas
-
-?? Soporte
+ğŸ“ Soporte
 
 Para actualizaciones o correcciones:
+  1. Editar directamente los archivos .mmd
+  2. Mantener consistencia en nomenclatura
+  3. Actualizar el control de versiones en 01-index-architecture-map.mmd
+  4. Regenerar README.md si hay cambios estructurales
 
-    Editar directamente los archivos .mmd
-
-    Mantener consistencia en nomenclatura
-
-    Actualizar el control de versiones en 01-index-architecture-map.mmd
-
-    Regenerar README.md si hay cambios estructurales
-
-?? Licencia
+ğŸ“„ Licencia
 
 Uso interno - Propietario
-
-## **INSTRUCCIONES PARA SUBIR A GITHUB:**
-
-1. **Crea la estructura de carpetas:**
-```bash
-mkdir -p diagrams/source
-cd diagrams/source
